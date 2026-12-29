@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<title>Meu Caderninho de Compras</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--bg:#f4f7fb;--green:#16a34a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#172554,#1d4ed8);color:#fff;padding:26px 18px 30px;border-radius:0 0 28px 28px}
+.top{max-width:720px;margin:auto}.brand{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:27px;margin:8px 0 4px}.sub{opacity:.82;font-size:14px}
+main{max-width:720px;margin:-12px auto 40px;padding:0 14px}
+.panel{background:#fff;border-radius:20px;padding:17px;box-shadow:0 8px 24px #1725540c;margin-bottom:14px}
+.monthrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.monthrow label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}
+select,input,button{font:inherit}select{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);max-width:190px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat{background:var(--sky);border-radius:15px;padding:13px}.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:21px;display:block;margin-top:4px}
+.progressline{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:14px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#22c55e);border-radius:20px;transition:width .2s}
+.progresslabel{font-size:12px;color:var(--muted);margin-top:7px}
+.addrow{display:flex;gap:8px;margin-top:14px}.addrow input{min-width:0;flex:1}
+input{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;outline:none}input:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #dbeafe}
+button{border:0;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.soft{background:var(--sky);color:#1d4ed8}.danger{background:#fff1f2;color:#be123c}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sectionhead h2{font-size:16px;margin:0}.muted{font-size:12px;color:var(--muted)}
+.item{display:grid;grid-template-columns:25px minmax(0,1fr) 104px 32px;gap:9px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f2f6}
+.item:last-child{border-bottom:0}.item input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);padding:0}
+.name{font-weight:600;overflow-wrap:anywhere}.name.done{text-decoration:line-through;color:#94a3b8}
+.price{width:100%;padding:9px 7px;text-align:right;font-size:13px}.delete{background:transparent;color:#94a3b8;padding:5px;font-size:18px}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:5px 18px 28px}
+@media(max-width:390px){.item{grid-template-columns:23px minmax(0,1fr) 88px 25px;gap:6px}.price{font-size:12px}}
+
+.authscreen{position:fixed;inset:0;z-index:99;background:linear-gradient(145deg,#172554,#1d4ed8);display:flex;align-items:center;justify-content:center;padding:20px}
+.authbox{background:#fff;width:100%;max-width:390px;border-radius:24px;padding:25px;box-shadow:0 20px 60px #0003}
+.authlogo{width:54px;height:54px;border-radius:17px;background:#eff6ff;display:grid;place-items:center;font-size:27px;margin-bottom:14px}
+.authbox h2{margin:0 0 6px;font-size:23px;color:#172033}.authbox p{margin:0 0 18px;color:#64748b;font-size:13px;line-height:1.45}
+.authbox label{display:block;font-size:12px;font-weight:700;color:#475569;margin:12px 0 6px}.authbox input{width:100%}.authbox button{width:100%;margin-top:16px;padding:13px}.authhint{font-size:11px!important;margin-top:12px!important;color:#94a3b8!important}.autherror{color:#be123c!important;min-height:16px;margin-top:9px!important}
+.logoutbtn{background:#ffffff22;color:white;border:1px solid #ffffff44;padding:8px 11px;font-size:12px}
+
+</style>
+</head>
+<body>
+<div class="authscreen" id="authScreen"><div class="authbox"><div class="authlogo">🛒</div><h2 id="authTitle">Criar seu acesso</h2><p id="authDescription">Crie um usuário e uma senha para abrir seu caderninho neste aparelho.</p><form id="authForm"><label for="authUser">Usuário</label><input id="authUser" autocomplete="username" minlength="3" maxlength="32" required placeholder="Escolha seu usuário"><label for="authPass">Senha</label><input id="authPass" type="password" autocomplete="new-password" minlength="6" required placeholder="Pelo menos 6 caracteres"><button class="primary" id="authSubmit" type="submit">Criar acesso</button></form><p class="autherror" id="authError"></p><p class="authhint">Acesso local: usuário e senha ficam cadastrados somente neste aparelho. Não há recuperação de senha pela internet.</p></div></div>
+<header><div class="top"><div class="brand">Seu mercado, organizado</div><h1>Meu Caderninho 🛒</h1><div class="sub">Uma lista nova a cada mês, sem perder as antigas.</div><div style="margin-top:14px"><button class="logoutbtn" id="logout">Sair da conta</button></div></div></header>
+<main>
+<section class="panel">
+ <div class="monthrow">
+  <div><label for="month">LISTA DO MÊS</label><select id="month"></select></div>
+  <button class="soft" id="newMonth">＋ Novo mês</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>Já comprados</small><strong id="count">0 de 0</strong></div>
+  <div class="stat"><small>Total comprado</small><strong id="total">R$ 0,00</strong></div>
+ </div>
+ <div class="progressline"><div class="progressfill" id="progress"></div></div>
+ <div class="progresslabel" id="progressText">Sua lista está esperando as primeiras compras.</div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><h2>Adicionar produto</h2><span class="muted">Digite e inclua</span></div>
+ <form class="addrow" id="addForm"><input id="productName" placeholder="Ex.: arroz, leite, café..." maxlength="70" required><button class="primary" type="submit">Adicionar</button></form>
+</section>
+<section class="panel">
+ <div class="sectionhead"><h2>Minha lista</h2><span class="muted" id="remaining">0 pendentes</span></div>
+ <div id="items"></div>
+ <div class="muted" style="margin-top:8px">Marque a caixinha quando comprar. Informe o preço ao lado para somar os gastos.</div>
+</section>
+<section class="panel">
+ <div class="sectionhead"><h2>Opções da lista</h2></div>
+ <div class="actions"><button class="soft" id="copyList">Copiar lista para outro mês</button><button class="danger" id="clearChecks">Desmarcar tudo</button></div>
+</section>
+</main>
+<footer>Seus dados ficam salvos neste navegador e neste aparelho.</footer>
+<script>
+const KEY='meuCaderninhoCompras_v1';
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const label=k=>{const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())};
+let db={};
+try{db=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){db={}}
+const current=monthKey(new Date());
+if(!db[current])db[current]={items:[]};
+let active=current;
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function ensure(k,copyFrom=null){if(!db[k]){const source=copyFrom&&db[copyFrom]?db[copyFrom].items:[];db[k]={items:source.map(x=>({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:x.name,done:false,price:''}))};save()}}
+function refreshMonths(){const sel=$('month');sel.innerHTML='';Object.keys(db).sort().reverse().forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=label(k);sel.append(o)});sel.value=active}
+function render(){
+ refreshMonths();const list=db[active].items;const bought=list.filter(x=>x.done).length;const sum=list.filter(x=>x.done).reduce((a,x)=>a+(Number(String(x.price).replace(',','.'))||0),0);
+ $('count').textContent=`${bought} de ${list.length}`;$('total').textContent=fmt(sum);
+ $('remaining').textContent=`${list.length-bought} pendentes`;
+ const pct=list.length?Math.round(bought/list.length*100):0;$('progress').style.width=pct+'%';
+ $('progressText').textContent=list.length?`${pct}% da lista concluída`:'Sua lista está esperando as primeiras compras.';
+ const root=$('items');root.innerHTML='';
+ if(!list.length){root.innerHTML='<div class="empty">Sua lista está vazia.<br>Adicione o primeiro produto ali em cima. ✨</div>';return}
+ list.forEach(item=>{
+  const row=document.createElement('div');row.className='item';
+  const check=document.createElement('input');check.type='checkbox';check.checked=item.done;check.setAttribute('aria-label','Marcar '+item.name+' como comprado');
+  check.addEventListener('change',()=>{item.done=check.checked;save();render()});
+  const name=document.createElement('div');name.className='name'+(item.done?' done':'');name.textContent=item.name;
+  const price=document.createElement('input');price.className='price';price.inputMode='decimal';price.placeholder='R$ 0,00';price.value=item.price;price.setAttribute('aria-label','Preço de '+item.name);
+  price.addEventListener('change',()=>{item.price=price.value.replace(/[^\d,\.]/g,'');save();render()});
+  const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Excluir produto';del.addEventListener('click',()=>{if(confirm(`Excluir "${item.name}" desta lista?`)){db[active].items=db[active].items.filter(x=>x.id!==item.id);save();render()}});
+  row.append(check,name,price,del);root.append(row);
+ });
+}
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const name=$('productName').value.trim();if(!name)return;db[active].items.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,done:false,price:''});$('productName').value='';save();render()});
+$('month').addEventListener('change',e=>{active=e.target.value;render()});
+$('newMonth').addEventListener('click',()=>{const d=new Date();d.setMonth(d.getMonth()+1);const k=monthKey(d);if(db[k]){active=k;render();return}const keys=Object.keys(db).sort();const source=keys.filter(x=>x<k).pop()||active;ensure(k,source);active=k;render()});
+$('copyList').addEventListener('click',()=>{const answer=prompt('Digite o mês de destino no formato AAAA-MM (ex.: 2027-01):');if(!answer)return;const k=answer.trim();if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k)){alert('Use o formato AAAA-MM, por exemplo 2027-01.');return}if(db[k]&&!confirm('Esse mês já tem uma lista. Quer substituir por uma cópia desta lista?'))return;db[k]={items:db[active].items.map(x=>({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:x.name,done:false,price:''}))};active=k;save();render()});
+$('clearChecks').addEventListener('click',()=>{db[active].items.forEach(x=>x.done=false);save();render()});
+
+// Login local para bloquear a abertura casual do caderninho neste aparelho.
+const AUTHKEY='meuCaderninhoAuth_v1';
+const enc=new TextEncoder();
+async function hashPassword(password,salt){const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:180000,hash:'SHA-256'},material,256);return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')}
+function makeSalt(){const a=crypto.getRandomValues(new Uint8Array(16));return btoa(String.fromCharCode(...a))}
+function showApp(){ $('authScreen').style.display='none'; }
+function showLogin(){ $('authScreen').style.display='flex'; const exists=!!localStorage.getItem(AUTHKEY);$('authTitle').textContent=exists?'Entrar no caderninho':'Criar seu acesso';$('authDescription').textContent=exists?'Digite seu usuário e sua senha para continuar.':'Crie um usuário e uma senha para abrir seu caderninho neste aparelho.';$('authSubmit').textContent=exists?'Entrar':'Criar acesso';$('authPass').value='';$('authError').textContent='';$('authUser').value=exists?JSON.parse(localStorage.getItem(AUTHKEY)).username:'';$('authPass').autocomplete=exists?'current-password':'new-password';$('authUser').readOnly=exists; }
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const username=$('authUser').value.trim();const password=$('authPass').value;const saved=localStorage.getItem(AUTHKEY);$('authSubmit').disabled=true;try{if(!saved){if(username.length<3||password.length<6)throw new Error('Use usuário com 3 caracteres ou mais e senha com pelo menos 6.');const salt=makeSalt();const hash=await hashPassword(password,salt);localStorage.setItem(AUTHKEY,JSON.stringify({username,salt,hash}));showApp()}else{const data=JSON.parse(saved);const hash=await hashPassword(password,data.salt);if(username!==data.username||hash!==data.hash)throw new Error('Usuário ou senha incorretos.');showApp()}}catch(err){$('authError').textContent=err.message||'Não foi possível entrar.'}finally{$('authSubmit').disabled=false}});
+$('logout').addEventListener('click',()=>showLogin());
+
+showLogin();
+render();
+</script>
+</body></html>
